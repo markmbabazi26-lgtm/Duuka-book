@@ -4,9 +4,9 @@ A responsive shop-management application for small businesses. Designed for phon
 
 ## Current status
 
-**Stage 1 — Dashboard preview**
+**Stage 1 — Dashboard preview and database foundation draft**
 
-The first version includes:
+The first version includes:\n- Draft Supabase SQL migration at `supabase/migrations/001_initial_schema.sql` with shop membership, owner/employee permissions, tenant-scoped tables and RLS policies.
 - Responsive dashboard layout for desktop and mobile.
 - Overview cards for sales, expenses, gross profit and customer debts.
 - Illustrative sales chart and recent transactions.
@@ -57,7 +57,7 @@ Open `index.html` in a browser, or enable GitHub Pages for the repository and us
 ## Development roadmap
 
 - [x] Create initial responsive dashboard preview.
-- [ ] Build Supabase schema and secure RLS policies.
+- [x] Draft initial Supabase schema and shop-level RLS policies (not yet applied to a live project).
 - [ ] Add sign-up, login and shop creation.
 - [ ] Add owner/employee permissions.
 - [ ] Implement inventory and sales workflows.
