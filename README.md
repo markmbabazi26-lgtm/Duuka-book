@@ -4,9 +4,11 @@ A responsive shop-management application for small businesses. Designed for phon
 
 ## Current status
 
-**Stage 1 — Dashboard preview and database foundation draft**
+**Stage 2 — Dashboard preview and pre-launch database hardening (not yet connected)**
 
-The first version includes:\n- Draft Supabase SQL migration at `supabase/migrations/001_initial_schema.sql` with shop membership, owner/employee permissions, tenant-scoped tables and RLS policies.
+The first version includes:\n- Supabase schema draft at `supabase/migrations/001_initial_schema.sql` with shop membership, tenant-scoped tables and RLS policies.
+- Additional pre-launch hardening at `supabase/migrations/002_security_and_transactions.sql`, including database-side product creation, stock changes, sales and customer-payment functions. These functions are not yet applied or tested against the live project.
+- Database verification plan at `supabase/TESTING_CHECKLIST.md`.
 - Responsive dashboard layout for desktop and mobile.
 - Overview cards for sales, expenses, gross profit and customer debts.
 - Illustrative sales chart and recent transactions.
@@ -41,6 +43,10 @@ The first version includes:\n- Draft Supabase SQL migration at `supabase/migrati
 6. Customers, credit balances, partial payments and due dates.
 7. Low-stock and debt reminders (WhatsApp/SMS provider to be selected and configured).
 8. Reports: revenue, cost of goods sold, gross profit, expenses and net profit.
+
+## Current database status
+
+The two SQL files are preparation work only. They have **not** been run in Supabase, and the database has not yet passed tenant-isolation or transaction tests. Employee invitations/permission editing and automated reminders are not implemented. Do not enter real shop data yet.
 
 ## Security rules before real data is used
 
