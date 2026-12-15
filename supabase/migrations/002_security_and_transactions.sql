@@ -320,8 +320,9 @@ begin
     raise exception 'You do not have permission to change stock';
   end if;
   if _quantity_change is null or _quantity_change = 0
-     or coalesce(_movement_type, '') not in ('received', 'adjustment') then
-    raise exception 'Enter a non-zero stock change and a valid movement type';
+     or coalesce(_movement_type, '') not in ('received', 'adjustment')
+     or (_movement_type = 'received' and _quantity_change < 0) then
+    raise exception 'Received stock must be positive; adjustments must be non-zero';
   end if;
 
   select quantity into v_current
