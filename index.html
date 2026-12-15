@@ -7,7 +7,7 @@
 <title>DuukaBook — Shop management</title>
 <style>
 :root{--ink:#172b27;--muted:#71807b;--line:#e5ece8;--paper:#f4f8f5;--white:#fff;--green:#16785c;--green2:#e5f4ed;--red:#a93636;--redbg:#fff0ef}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}.wrap{min-height:100vh;display:grid;place-items:center;padding:24px}.card{width:min(100%,480px);background:white;border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 12px 38px #183b2c0d}.brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}.mark{width:44px;height:44px;border-radius:13px;background:#b6edce;color:#104b38;display:grid;place-items:center;font-size:24px;font-weight:900}.brand strong{display:block;font-size:21px}.brand small{color:var(--muted);font-size:11px;letter-spacing:1px}.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}h1{font-size:26px;line-height:1.2;margin:7px 0 8px}p{color:var(--muted);margin:0 0 20px}.field{display:grid;gap:7px;margin:15px 0}.field label{font-size:13px;font-weight:700}.field input{width:100%;padding:12px 13px;border:1px solid #dce6e0;border-radius:9px;outline-color:var(--green)}.btn{width:100%;border:0;border-radius:9px;padding:13px 16px;background:var(--green);color:white;font-weight:750;margin-top:10px}.btn:disabled{opacity:.6;cursor:wait}.message{display:none;margin-top:15px;padding:11px 13px;border-radius:9px;font-size:13px;white-space:pre-wrap}.message.show{display:block}.message.error{background:var(--redbg);color:var(--red)}.message.info{background:var(--green2);color:#15583f}.hint{font-size:12px;margin-top:16px}.workspace{width:min(100%,900px);background:white;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 12px 38px #183b2c0d}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:25px}.top .brand{margin:0}.signout{border:1px solid var(--line);background:white;border-radius:8px;padding:9px 12px;font-weight:700}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:22px}.tile{border:1px solid var(--line);border-radius:12px;padding:16px}.tile b{display:block;margin-bottom:5px}.tile small{color:var(--muted)}.foot{font-size:12px;color:var(--muted);margin-top:24px}@media(max-width:600px){.card,.workspace{padding:22px}.tiles{grid-template-columns:1fr}.top{align-items:flex-start}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}.wrap{min-height:100vh;display:grid;place-items:center;padding:24px}.card{width:min(100%,480px);background:white;border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 12px 38px #183b2c0d}.brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}.mark{width:44px;height:44px;border-radius:13px;background:#b6edce;color:#104b38;display:grid;place-items:center;font-size:24px;font-weight:900}.brand strong{display:block;font-size:21px}.brand small{color:var(--muted);font-size:11px;letter-spacing:1px}.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}h1{font-size:26px;line-height:1.2;margin:7px 0 8px}p{color:var(--muted);margin:0 0 20px}.field{display:grid;gap:7px;margin:15px 0}.field label{font-size:13px;font-weight:700}.field input{width:100%;padding:12px 13px;border:1px solid #dce6e0;border-radius:9px;outline-color:var(--green)}.btn{width:100%;border:0;border-radius:9px;padding:13px 16px;background:var(--green);color:white;font-weight:750;margin-top:10px}.btn:disabled{opacity:.6;cursor:wait}.message{display:none;margin-top:15px;padding:11px 13px;border-radius:9px;font-size:13px;white-space:pre-wrap}.message.show{display:block}.message.error{background:var(--redbg);color:var(--red)}.message.info{background:var(--green2);color:#15583f}.hint{font-size:12px;margin-top:16px}.workspace{width:min(100%,900px);background:white;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 12px 38px #183b2c0d}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:25px}.top .brand{margin:0}.signout{border:1px solid var(--line);background:white;border-radius:8px;padding:9px 12px;font-weight:700}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:22px}.tile{border:1px solid var(--line);border-radius:12px;padding:16px}.tile b{display:block;margin-bottom:5px}.tile small{color:var(--muted)}.tile-action{width:100%;text-align:left;background:white;color:var(--ink);cursor:pointer}.tile-action:hover{border-color:var(--green)}.module{margin-top:22px;border-top:1px solid var(--line);padding-top:22px}.module-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.secondary{border:1px solid var(--line);background:white;color:var(--ink);border-radius:9px;padding:10px 13px;font-weight:700}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.product-list{display:grid;gap:10px;margin-top:16px}.product-row{border:1px solid var(--line);border-radius:10px;padding:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.product-row small{display:block;color:var(--muted)}.stock-low{color:var(--red);font-weight:700}@media(max-width:600px){.form-grid{grid-template-columns:1fr}}.foot{font-size:12px;color:var(--muted);margin-top:24px}@media(max-width:600px){.card,.workspace{padding:22px}.tiles{grid-template-columns:1fr}.top{align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -42,10 +42,27 @@
  <h1 id="welcome-title">Your shop</h1>
  <p id="welcome-subtitle">You are signed in. Your shop account is connected.</p>
  <div class="tiles">
-  <div class="tile"><b>Sales</b><small>Sales recording is the next module to connect.</small></div>
-  <div class="tile"><b>Inventory</b><small>Products and stock management are next.</small></div>
-  <div class="tile"><b>Customers & debts</b><small>Customer balances and payments are next.</small></div>
+  <div class="tile"><b>Sales</b><small>Sales recording is coming next.</small></div>
+  <button class="tile tile-action" id="inventory-open" type="button"><b>Inventory</b><small>Open products and stock management</small></button>
+  <div class="tile"><b>Customers & debts</b><small>Customer balances and payments are coming next.</small></div>
  </div>
+ <section class="module" id="inventory-module" hidden>
+  <div class="module-head"><div><div class="eyebrow">Stock control</div><h2>Inventory</h2><p>Add products and keep stock quantities up to date.</p></div><button class="secondary" id="inventory-back" type="button">Back to workspace</button></div>
+  <h3>Add a product</h3>
+  <form id="product-form"><div class="form-grid">
+   <div class="field"><label for="product-name">Product name *</label><input id="product-name" maxlength="160" required></div>
+   <div class="field"><label for="product-sku">Product code (optional)</label><input id="product-sku" maxlength="80"></div>
+   <div class="field"><label for="product-category">Category (optional)</label><input id="product-category" maxlength="80"></div>
+   <div class="field"><label for="product-unit">Unit</label><input id="product-unit" value="piece" maxlength="30" required></div>
+   <div class="field"><label for="cost-price">Buying price (UGX)</label><input id="cost-price" type="number" min="0" step="0.01" value="0" required></div>
+   <div class="field"><label for="selling-price">Selling price (UGX)</label><input id="selling-price" type="number" min="0" step="0.01" value="0" required></div>
+   <div class="field"><label for="opening-quantity">Opening stock</label><input id="opening-quantity" type="number" min="0" step="0.001" value="0" required></div>
+   <div class="field"><label for="low-stock">Alert me when stock reaches</label><input id="low-stock" type="number" min="0" step="0.001" value="0" required></div>
+  </div><button class="btn" id="product-save" type="submit">Save product</button></form>
+  <div class="message" id="inventory-message" role="status" aria-live="polite"></div>
+  <div class="module-head" style="margin-top:25px"><h3>Products in this shop</h3><button class="secondary" id="products-refresh" type="button">Refresh list</button></div>
+  <div id="product-list" class="product-list"><p>Loading products…</p></div>
+ </section>>
  <div class="foot">This is the connected setup stage. No sample sales or stock figures are being shown as real data.</div>
  <div class="message" id="workspace-message" role="status" aria-live="polite"></div>
 </section>
@@ -62,6 +79,7 @@ const setupMessage=document.getElementById("setup-message");
 const loginButton=document.getElementById("login-button");
 const shopButton=document.getElementById("shop-button");
 let supabaseClient;
+let activeShopId=null;
 
 function showMessage(el,text,type="info"){el.textContent=text;el.className="message show "+type}
 function hideMessage(el){el.textContent="";el.className="message"}
@@ -82,9 +100,11 @@ async function loadOwnerWorkspace(user){
  if(shopError){showScreen("auth");showMessage(authMessage,"Your sign-in worked, but the shop details could not be loaded: "+friendlyError(shopError),"error");return}
  if(!shops||shops.length===0){showScreen("auth");showMessage(authMessage,"Your account has a membership but no shop details were returned. Please contact support before creating another shop.","error");return}
  const shop=shops[0];
+ activeShopId=shop.id;
  document.getElementById("welcome-title").textContent=shop.name;
  document.getElementById("welcome-subtitle").textContent="You are signed in as "+user.email+". Shop currency: "+shop.currency+".";
  showScreen("workspace");
+ await loadProducts();
 }
 async function initialize(){
  if(!window.supabase){showMessage(authMessage,"The secure sign-in library did not load. Check your internet connection and refresh the page.","error");return}
@@ -111,6 +131,77 @@ document.getElementById("shop-form").addEventListener("submit",async event=>{
  const {data:{user}}=await supabaseClient.auth.getUser();
  if(user)await loadOwnerWorkspace(user);
 });
+
+async function loadProducts(){
+ const list=document.getElementById("product-list");
+ if(!activeShopId){list.textContent="No active shop selected.";return}
+ list.textContent="Loading products…";
+ const {data,error}=await supabaseClient.from("products").select("id,name,sku,category,unit,cost_price,selling_price,quantity,low_stock_level,active").eq("shop_id",activeShopId).eq("active",true).order("name");
+ if(error){list.textContent="Could not load products: "+friendlyError(error);return}
+ if(!data||data.length===0){list.textContent="No products yet. Add your first product using the form above.";return}
+ list.innerHTML="";
+ data.forEach(p=>{
+  const row=document.createElement("div");row.className="product-row";
+  const details=document.createElement("div");
+  const name=document.createElement("strong");name.textContent=p.name;details.appendChild(name);
+  const meta=document.createElement("small");meta.textContent=(p.sku?"Code: "+p.sku+" · ":"")+(p.category?p.category+" · ":"")+"Selling: UGX "+Number(p.selling_price).toLocaleString("en-UG");details.appendChild(meta);
+  const stock=document.createElement("div");stock.textContent="Stock: "+Number(p.quantity).toLocaleString("en-UG")+" "+p.unit;
+  if(Number(p.quantity)<=Number(p.low_stock_level)){stock.className="stock-low";stock.title="At or below the low-stock alert level"}
+  const receive=document.createElement("button");receive.type="button";receive.className="secondary";receive.textContent="Receive stock";
+  receive.addEventListener("click",async()=>{
+   const raw=prompt("How many "+p.unit+" of "+p.name+" are you receiving? Enter a positive quantity.");
+   if(raw===null)return;
+   const amount=Number(raw);
+   if(!Number.isFinite(amount)||amount<=0){showMessage(document.getElementById("inventory-message"),"Enter a quantity greater than zero.","error");return}
+   receive.disabled=true;
+   const {error:stockError}=await supabaseClient.rpc("change_stock",{_shop_id:activeShopId,_product_id:p.id,_quantity_change:amount,_movement_type:"received",_note:"Stock received"});
+   receive.disabled=false;
+   if(stockError){showMessage(document.getElementById("inventory-message"),"Stock was not changed: "+friendlyError(stockError),"error");return}
+   showMessage(document.getElementById("inventory-message"),"Stock received successfully.","info");await loadProducts();
+  });
+  row.append(details,stock,receive);list.appendChild(row);
+ });
+}
+document.getElementById("inventory-open").addEventListener("click",async()=>{
+ document.getElementById("inventory-module").hidden=false;
+ document.getElementById("inventory-open").disabled=true;
+ await loadProducts();
+});
+document.getElementById("inventory-back").addEventListener("click",()=>{
+ document.getElementById("inventory-module").hidden=true;
+ document.getElementById("inventory-open").disabled=false;
+});
+document.getElementById("products-refresh").addEventListener("click",loadProducts);
+document.getElementById("product-form").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const button=document.getElementById("product-save");button.disabled=true;button.textContent="Saving…";
+ hideMessage(document.getElementById("inventory-message"));
+ const values={
+  _shop_id:activeShopId,
+  _name:document.getElementById("product-name").value.trim(),
+  _sku:document.getElementById("product-sku").value.trim()||null,
+  _category:document.getElementById("product-category").value.trim()||null,
+  _unit:document.getElementById("product-unit").value.trim()||"piece",
+  _cost_price:Number(document.getElementById("cost-price").value),
+  _selling_price:Number(document.getElementById("selling-price").value),
+  _opening_quantity:Number(document.getElementById("opening-quantity").value),
+  _low_stock_level:Number(document.getElementById("low-stock").value)
+ };
+ if(!activeShopId||!values._name||Object.values(values).some(v=>typeof v==="number"&&(!Number.isFinite(v)||v<0))){
+  showMessage(document.getElementById("inventory-message"),"Check the product name, shop and numeric values. Prices and quantities cannot be negative.","error");
+  button.disabled=false;button.textContent="Save product";return;
+ }
+ const {error}=await supabaseClient.rpc("create_product",values);
+ button.disabled=false;button.textContent="Save product";
+ if(error){showMessage(document.getElementById("inventory-message"),"Product was not saved: "+friendlyError(error),"error");return}
+ document.getElementById("product-form").reset();
+ document.getElementById("product-unit").value="piece";
+ document.getElementById("cost-price").value="0";document.getElementById("selling-price").value="0";
+ document.getElementById("opening-quantity").value="0";document.getElementById("low-stock").value="0";
+ showMessage(document.getElementById("inventory-message"),"Product saved successfully.","info");
+ await loadProducts();
+});
+
 document.getElementById("signout-button").addEventListener("click",async()=>{
  const {error}=await supabaseClient.auth.signOut();
  if(error){showMessage(document.getElementById("workspace-message"),friendlyError(error),"error");return}
