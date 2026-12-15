@@ -25,6 +25,75 @@ revoke update on public.customers from authenticated;
 grant update (full_name, phone, email, notes) on public.customers to authenticated;
 grant insert on public.expenses to authenticated;
 
+-- Reassert the security-definer helpers with a restricted search path.
+create or replace function public.has_shop_access(_shop_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = pg_catalog, public
+as $
+  select exists (
+    select 1
+    from public.shop_memberships m
+    where m.shop_id = _shop_id
+      and m.user_id = auth.uid()
+      and m.active = true
+  );
+$;
+
+create or replace function public.has_shop_permission(_shop_id uuid, _permission text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = pg_catalog, public
+as $
+  select exists (
+    select 1
+    from public.shop_memberships m
+    where m.shop_id = _shop_id
+      and m.user_id = auth.uid()
+      and m.active = true
+      and (m.role = 'owner' or coalesce((m.permissions ->> _permission)::boolean, false))
+  );
+$;
+
+create or replace function public.create_shop(_name text)
+returns uuid
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $
+declare
+  new_shop_id uuid;
+begin
+  if auth.uid() is null then
+    raise exception 'You must be signed in to create a shop';
+  end if;
+  if char_length(trim(coalesce(_name, ''))) < 2
+     or char_length(trim(coalesce(_name, ''))) > 120 then
+    raise exception 'Shop name must be between 2 and 120 characters';
+  end if;
+
+  insert into public.shops(name)
+  values (trim(_name))
+  returning id into new_shop_id;
+
+  insert into public.shop_memberships(shop_id, user_id, role)
+  values (new_shop_id, auth.uid(), 'owner');
+
+  return new_shop_id;
+end;
+$;
+
+revoke all on function public.has_shop_access(uuid) from public, anon;
+revoke all on function public.has_shop_permission(uuid, text) from public, anon;
+revoke all on function public.create_shop(text) from public, anon;
+grant execute on function public.has_shop_access(uuid) to authenticated;
+grant execute on function public.has_shop_permission(uuid, text) to authenticated;
+grant execute on function public.create_shop(text) to authenticated;
+
 -- Owners can see the member list; employees can see only their own membership row.
 create policy "Owners can view shop memberships" on public.shop_memberships
 for select to authenticated
