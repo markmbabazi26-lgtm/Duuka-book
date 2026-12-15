@@ -25,6 +25,11 @@ revoke update on public.customers from authenticated;
 grant update (full_name, phone, email, notes) on public.customers to authenticated;
 grant insert on public.expenses to authenticated;
 
+-- Owners can see the member list; employees can see only their own membership row.
+create policy "Owners can view shop memberships" on public.shop_memberships
+for select to authenticated
+using (public.has_shop_permission(shop_id, 'manage_team'));
+
 -- Keep client write grants narrow. No client can change tenant IDs or transaction totals.
 revoke insert, update, delete on public.shops, public.shop_memberships from authenticated;
 
@@ -111,13 +116,13 @@ begin
   if char_length(trim(coalesce(_receipt_number, ''))) not between 1 and 80 then
     raise exception 'A valid receipt number is required';
   end if;
-  if jsonb_typeof(_items) <> 'array' or jsonb_array_length(_items) = 0 then
+  if _items is null or jsonb_typeof(_items) <> 'array' or jsonb_array_length(_items) = 0 then
     raise exception 'Add at least one item to the sale';
   end if;
   if coalesce(_discount, -1) < 0 or coalesce(_amount_paid, -1) < 0 then
     raise exception 'Discount and payment cannot be negative';
   end if;
-  if _payment_method not in ('cash', 'mobile_money', 'bank', 'other') then
+  if coalesce(_payment_method, '') not in ('cash', 'mobile_money', 'bank', 'other') then
     raise exception 'Unsupported payment method';
   end if;
 
@@ -246,7 +251,7 @@ begin
     raise exception 'You do not have permission to change stock';
   end if;
   if _quantity_change is null or _quantity_change = 0
-     or _movement_type not in ('received', 'adjustment') then
+     or coalesce(_movement_type, '') not in ('received', 'adjustment') then
     raise exception 'Enter a non-zero stock change and a valid movement type';
   end if;
 
@@ -301,7 +306,7 @@ begin
     raise exception 'You do not have permission to record customer payments';
   end if;
   if _amount is null or _amount <= 0
-     or _method not in ('cash', 'mobile_money', 'bank', 'other') then
+     or coalesce(_method, '') not in ('cash', 'mobile_money', 'bank', 'other') then
     raise exception 'Enter a valid payment amount and method';
   end if;
 
