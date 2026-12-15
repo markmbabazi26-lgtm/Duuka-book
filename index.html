@@ -6,69 +6,118 @@
 <meta name="theme-color" content="#102b27">
 <title>DuukaBook — Shop management</title>
 <style>
-:root{--ink:#172b27;--muted:#71807b;--line:#e8eeeb;--paper:#f5f8f6;--white:#fff;--green:#16785c;--green2:#e5f4ed;--amber:#a66a12;--amber2:#fff4df;--red:#b44848;--red2:#fff0ef;--nav:#102b27;--shadow:0 8px 28px rgba(20,52,42,.06)}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:246px;background:var(--nav);color:#d8e7e1;padding:24px 16px;display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 30px}.brand-mark{width:38px;height:38px;border-radius:12px;background:#b6edce;color:#104b38;display:grid;place-items:center;font-size:21px;font-weight:900}.brand strong{display:block;color:white;font-size:18px;letter-spacing:-.5px}.brand small{color:#9ab5aa;font-size:11px}.nav-label{padding:12px 12px 8px;color:#78988b;text-transform:uppercase;letter-spacing:1.3px;font-size:10px;font-weight:800}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#b7cbc3;text-align:left;padding:11px 12px;border-radius:10px;display:flex;align-items:center;gap:12px;font-weight:600}.nav button:hover,.nav button.active{background:#21463c;color:white}.nav .ico{width:20px;text-align:center;font-size:17px}.sidebar-bottom{margin-top:auto;border-top:1px solid #2c4a40;padding:16px 8px 0}.shop-chip{display:flex;align-items:center;gap:10px}.shop-avatar{width:34px;height:34px;border-radius:10px;background:#315b4d;display:grid;place-items:center;color:#e1f5e9;font-weight:800}.shop-chip strong{display:block;color:white;font-size:12px}.shop-chip small{color:#91ada1;font-size:11px}.main{margin-left:246px;min-height:100vh}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:4}.crumb{color:var(--muted);font-size:12px}.crumb b{color:var(--ink)}.top-actions{display:flex;align-items:center;gap:16px}.demo-tag{background:#fff4df;color:#96600f;border:1px solid #f3dfb8;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:.4px}.avatar{width:34px;height:34px;border-radius:50%;background:#e3f1e9;color:#216449;display:grid;place-items:center;font-weight:800}.content{max-width:1440px;margin:auto;padding:32px 34px 50px}.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:25px}.eyebrow{color:var(--green);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px}.heading h1{margin:5px 0 4px;font-size:27px;letter-spacing:-.8px}.sub{color:var(--muted);margin:0}.btn{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 14px;border-radius:9px;font-weight:700;display:inline-flex;align-items:center;gap:8px}.btn.primary{background:var(--green);border-color:var(--green);color:white}.btn:hover{filter:brightness(.97)}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:18px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.stat{padding:18px 19px}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:650}.stat-icon{width:32px;height:32px;border-radius:9px;background:var(--green2);display:grid;place-items:center;font-size:16px}.stat-value{font-size:25px;font-weight:800;letter-spacing:-.7px;margin:12px 0 3px}.stat-foot{font-size:11px;color:var(--muted)}.positive{color:var(--green);font-weight:750}.negative{color:var(--red);font-weight:750}.grid-main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:18px;margin-bottom:18px}.panel{padding:20px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.panel h2{font-size:15px;margin:0;letter-spacing:-.2px}.panel-head p{margin:3px 0 0;color:var(--muted);font-size:11px}.select{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:white;color:#586861;font-size:11px}.chart{height:190px;display:flex;align-items:flex-end;gap:12px;padding:8px 4px 0;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 46px,#f0f3f1 47px)}.bar-group{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:4px;position:relative}.bar{width:min(17px,42%);border-radius:5px 5px 0 0;background:#b8dfca}.bar.dark{background:var(--green)}.chart-labels{display:flex;justify-content:space-around;color:#89968f;font-size:10px;padding-top:9px}.legend{display:flex;gap:15px;color:var(--muted);font-size:10px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:5px}.dot.pale{background:#b8dfca}.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick{border:1px solid var(--line);background:#fff;border-radius:11px;padding:14px;text-align:left;min-height:91px}.quick:hover{border-color:#a7d5bc;background:#fbfefc}.quick span{display:block;font-size:19px;margin-bottom:8px}.quick b{display:block;font-size:12px}.quick small{color:var(--muted);font-size:10px}.bottom-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.85fr);gap:18px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:#84918b;font-size:10px;text-transform:uppercase;letter-spacing:.7px;font-weight:750;padding:0 10px 11px}td{border-top:1px solid #f0f3f1;padding:12px 10px;font-size:11px}td strong{font-size:11px}.muted{color:var(--muted)}.pill{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:750}.pill.paid{background:var(--green2);color:var(--green)}.pill.credit{background:var(--amber2);color:var(--amber)}.alerts{display:grid;gap:12px}.alert{display:flex;gap:11px;padding:11px;border-radius:10px;background:#fff9ed;border:1px solid #f6e8c9}.alert.red{background:#fff4f2;border-color:#f3ddda}.alert-icon{font-size:17px}.alert b{font-size:11px;display:block}.alert small{font-size:10px;color:var(--muted)}.link{color:var(--green);font-weight:750;font-size:11px;text-decoration:none}.mobile-menu{display:none}.page-placeholder{min-height:300px;display:grid;place-items:center;text-align:center;color:var(--muted)}.page-placeholder h2{color:var(--ink)}.toast{position:fixed;right:22px;bottom:22px;background:#173b30;color:white;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s;z-index:20}.toast.show{opacity:1;transform:translateY(0)}.modal-backdrop{position:fixed;inset:0;background:#0c211bb8;display:none;align-items:center;justify-content:center;padding:18px;z-index:15}.modal-backdrop.open{display:flex}.modal{background:white;border-radius:16px;padding:22px;width:min(440px,100%);box-shadow:0 20px 60px #0003}.modal h2{margin:0 0 5px}.modal p{color:var(--muted);font-size:12px;margin:0 0 18px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:11px;font-weight:750}.field input,.field select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:white}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
-@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.grid-main,.bottom-grid{grid-template-columns:1fr}.sidebar{width:218px}.main{margin-left:218px}.content{padding:25px 22px}}
-@media(max-width:680px){.sidebar{width:0;padding:0;overflow:hidden;transition:width .2s}.sidebar.open{width:250px;padding:20px 14px}.main{margin-left:0}.topbar{height:64px;padding:0 16px}.mobile-menu{display:inline-flex;border:0;background:transparent;font-size:21px}.content{padding:23px 15px 35px}.heading{align-items:flex-start}.heading h1{font-size:23px}.heading .btn{padding:9px;font-size:11px}.stats{gap:10px}.stat{padding:14px}.stat-value{font-size:20px}.stat-top{font-size:10px}.grid-main,.bottom-grid{gap:12px}.panel{padding:15px}.demo-tag{display:none}.top-actions{gap:9px}}
-@media(max-width:390px){.stats{grid-template-columns:1fr 1fr}.stat-value{font-size:18px}.heading{flex-direction:column}.heading .btn{align-self:flex-start}}
+:root{--ink:#172b27;--muted:#71807b;--line:#e5ece8;--paper:#f4f8f5;--white:#fff;--green:#16785c;--green2:#e5f4ed;--red:#a93636;--redbg:#fff0ef}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}.wrap{min-height:100vh;display:grid;place-items:center;padding:24px}.card{width:min(100%,480px);background:white;border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 12px 38px #183b2c0d}.brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}.mark{width:44px;height:44px;border-radius:13px;background:#b6edce;color:#104b38;display:grid;place-items:center;font-size:24px;font-weight:900}.brand strong{display:block;font-size:21px}.brand small{color:var(--muted);font-size:11px;letter-spacing:1px}.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}h1{font-size:26px;line-height:1.2;margin:7px 0 8px}p{color:var(--muted);margin:0 0 20px}.field{display:grid;gap:7px;margin:15px 0}.field label{font-size:13px;font-weight:700}.field input{width:100%;padding:12px 13px;border:1px solid #dce6e0;border-radius:9px;outline-color:var(--green)}.btn{width:100%;border:0;border-radius:9px;padding:13px 16px;background:var(--green);color:white;font-weight:750;margin-top:10px}.btn:disabled{opacity:.6;cursor:wait}.message{display:none;margin-top:15px;padding:11px 13px;border-radius:9px;font-size:13px;white-space:pre-wrap}.message.show{display:block}.message.error{background:var(--redbg);color:var(--red)}.message.info{background:var(--green2);color:#15583f}.hint{font-size:12px;margin-top:16px}.workspace{width:min(100%,900px);background:white;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 12px 38px #183b2c0d}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:25px}.top .brand{margin:0}.signout{border:1px solid var(--line);background:white;border-radius:8px;padding:9px 12px;font-weight:700}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:22px}.tile{border:1px solid var(--line);border-radius:12px;padding:16px}.tile b{display:block;margin-bottom:5px}.tile small{color:var(--muted)}.foot{font-size:12px;color:var(--muted);margin-top:24px}@media(max-width:600px){.card,.workspace{padding:22px}.tiles{grid-template-columns:1fr}.top{align-items:flex-start}}
 </style>
 </head>
 <body>
-<div class="app">
-<aside class="sidebar" id="sidebar">
- <div class="brand"><div class="brand-mark">D</div><div><strong>DuukaBook</strong><small>YOUR SHOP, IN CONTROL</small></div></div>
- <div class="nav-label">Workspace</div>
- <nav class="nav" aria-label="Main navigation">
-  <button class="active" data-page="Dashboard"><span class="ico">▦</span>Dashboard</button>
-  <button data-page="Sales"><span class="ico">↗</span>Sales</button>
-  <button data-page="Inventory"><span class="ico">▤</span>Inventory</button>
-  <button data-page="Expenses"><span class="ico">↘</span>Expenses</button>
-  <button data-page="Customers"><span class="ico">♙</span>Customers & debts</button>
-  <button data-page="Reminders"><span class="ico">♧</span>Reminders</button>
-  <div class="nav-label">Insights & settings</div>
-  <button data-page="Reports"><span class="ico">▥</span>Reports</button>
-  <button data-page="Team"><span class="ico">♧</span>Team & permissions</button>
-  <button data-page="Settings"><span class="ico">⚙</span>Settings</button>
- </nav>
- <div class="sidebar-bottom"><div class="shop-chip"><div class="shop-avatar">S</div><div><strong>Sample Shop</strong><small>Owner account</small></div></div></div>
-</aside>
-<main class="main">
- <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="menu" aria-label="Open menu">☰</button><div class="crumb">Workspace&nbsp; / &nbsp;<b id="crumb">Dashboard</b></div></div><div class="top-actions"><span class="demo-tag">DEMO PREVIEW</span><span class="muted" style="font-size:11px">Owner</span><div class="avatar">O</div></div></header>
- <section class="content" id="content">
-  <div class="heading"><div><div class="eyebrow">TUESDAY, 15 DECEMBER 2026</div><h1>Good afternoon 👋</h1><p class="sub">Here’s what’s happening in your shop today.</p></div><button class="btn primary" id="record-sale">＋ Record a sale</button></div>
-  <div class="stats">
-   <article class="stat"><div class="stat-top">Sales today <span class="stat-icon">↗</span></div><div class="stat-value">UGX 850,000</div><div class="stat-foot"><span class="positive">↑ 12.5%</span> vs yesterday</div></article>
-   <article class="stat"><div class="stat-top">Expenses today <span class="stat-icon">↘</span></div><div class="stat-value">UGX 120,000</div><div class="stat-foot">Across 4 expense entries</div></article>
-   <article class="stat"><div class="stat-top">Gross profit <span class="stat-icon">◈</span></div><div class="stat-value">UGX 215,000</div><div class="stat-foot">Sales less cost of goods sold</div></article>
-   <article class="stat"><div class="stat-top">Customer debts <span class="stat-icon">♙</span></div><div class="stat-value">UGX 340,000</div><div class="stat-foot"><span class="negative">5 overdue</span> payments</div></article>
-  </div>
-  <div class="grid-main">
-   <section class="panel"><div class="panel-head"><div><h2>Sales overview</h2><p>Your shop's sales performance</p></div><select class="select" aria-label="Sales period"><option>This week</option><option>This month</option></select></div><div class="chart" aria-label="Illustrative weekly sales chart"><div class="bar-group"><div class="bar" style="height:38%"></div><div class="bar dark" style="height:52%"></div></div><div class="bar-group"><div class="bar" style="height:48%"></div><div class="bar dark" style="height:62%"></div></div><div class="bar-group"><div class="bar" style="height:35%"></div><div class="bar dark" style="height:45%"></div></div><div class="bar-group"><div class="bar" style="height:65%"></div><div class="bar dark" style="height:76%"></div></div><div class="bar-group"><div class="bar" style="height:51%"></div><div class="bar dark" style="height:68%"></div></div><div class="bar-group"><div class="bar" style="height:72%"></div><div class="bar dark" style="height:88%"></div></div><div class="bar-group"><div class="bar" style="height:57%"></div><div class="bar dark" style="height:70%"></div></div></div><div class="chart-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div class="legend" style="margin-top:14px"><span><i class="dot"></i>This week</span><span><i class="dot pale"></i>Last week</span><span style="margin-left:auto">Illustrative figures</span></div></section>
-   <section class="panel"><div class="panel-head"><div><h2>Quick actions</h2><p>Common shop tasks</p></div></div><div class="quick-grid"><button class="quick" data-action="Record a sale"><span>🧾</span><b>Record sale</b><small>Add a customer purchase</small></button><button class="quick" data-action="Add a product"><span>📦</span><b>Add product</b><small>Update your stock list</small></button><button class="quick" data-action="Add an expense"><span>💸</span><b>Add expense</b><small>Track shop spending</small></button><button class="quick" data-action="Add a customer"><span>👤</span><b>Add customer</b><small>Save customer details</small></button></div></section>
-  </div>
-  <div class="bottom-grid">
-   <section class="panel"><div class="panel-head"><div><h2>Recent sales</h2><p>Latest transactions in your shop</p></div><a href="#" class="link" data-link="Sales">View all sales →</a></div><div class="table-wrap"><table><thead><tr><th>Sale / customer</th><th>Time</th><th>Amount</th><th>Payment</th></tr></thead><tbody><tr><td><strong>John S.</strong><br><span class="muted">#DB-1048</span></td><td>2:35 PM</td><td><strong>UGX 85,000</strong></td><td><span class="pill paid">Paid</span></td></tr><tr><td><strong>Mary N.</strong><br><span class="muted">#DB-1047</span></td><td>1:50 PM</td><td><strong>UGX 120,000</strong></td><td><span class="pill credit">Credit</span></td></tr><tr><td><strong>Peter K.</strong><br><span class="muted">#DB-1046</span></td><td>12:18 PM</td><td><strong>UGX 42,000</strong></td><td><span class="pill paid">Paid</span></td></tr><tr><td><strong>Sarah A.</strong><br><span class="muted">#DB-1045</span></td><td>11:04 AM</td><td><strong>UGX 67,000</strong></td><td><span class="pill paid">Paid</span></td></tr></tbody></table></div></section>
-   <section class="panel"><div class="panel-head"><div><h2>Needs your attention</h2><p>Stock and payment alerts</p></div><span class="pill credit">3 alerts</span></div><div class="alerts"><div class="alert"><div class="alert-icon">⚠️</div><div><b>Low stock: Cooking oil</b><small>Only 4 units left · Reorder soon</small></div></div><div class="alert red"><div class="alert-icon">⏰</div><div><b>Overdue payment: Mary N.</b><small>UGX 120,000 · 8 days overdue</small></div></div><div class="alert"><div class="alert-icon">📦</div><div><b>Out of stock: Sugar 2kg</b><small>Currently 0 units · Restock needed</small></div></div></div><div style="margin-top:16px"><a href="#" class="link" data-link="Reminders">Review alerts and reminders →</a></div></section>
-  </div>
- </section>
+<main class="wrap">
+<section class="card" id="auth-card">
+ <div class="brand"><div class="mark">D</div><div><strong>DuukaBook</strong><small>YOUR SHOP, IN CONTROL</small></div></div>
+ <div class="eyebrow">Owner access</div>
+ <h1>Sign in to your shop</h1>
+ <p>Use the email address and password you registered in Supabase for DuukaBook.</p>
+ <form id="login-form">
+  <div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required></div>
+  <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+  <button class="btn" id="login-button" type="submit">Sign in</button>
+ </form>
+ <div class="message" id="auth-message" role="status" aria-live="polite"></div>
+ <div class="hint">Your shop data is protected by your signed-in account.</div>
+</section>
+<section class="card" id="setup-card" hidden>
+ <div class="brand"><div class="mark">D</div><div><strong>DuukaBook</strong><small>YOUR SHOP, IN CONTROL</small></div></div>
+ <div class="eyebrow">First-time setup</div>
+ <h1>Create your shop</h1>
+ <p>Your shop will be linked to your owner account. Other shops cannot see its information.</p>
+ <form id="shop-form">
+  <div class="field"><label for="shop-name">Shop name</label><input id="shop-name" maxlength="120" minlength="2" placeholder="e.g. Mark's General Store" required></div>
+  <button class="btn" id="shop-button" type="submit">Create my shop</button>
+ </form>
+ <div class="message" id="setup-message" role="status" aria-live="polite"></div>
+</section>
+<section class="workspace" id="workspace" hidden>
+ <div class="top"><div class="brand"><div class="mark">D</div><div><strong>DuukaBook</strong><small>YOUR SHOP, IN CONTROL</small></div></div><button class="signout" id="signout-button">Sign out</button></div>
+ <div class="eyebrow">Owner workspace</div>
+ <h1 id="welcome-title">Your shop</h1>
+ <p id="welcome-subtitle">You are signed in. Your shop account is connected.</p>
+ <div class="tiles">
+  <div class="tile"><b>Sales</b><small>Sales recording is the next module to connect.</small></div>
+  <div class="tile"><b>Inventory</b><small>Products and stock management are next.</small></div>
+  <div class="tile"><b>Customers & debts</b><small>Customer balances and payments are next.</small></div>
+ </div>
+ <div class="foot">This is the connected setup stage. No sample sales or stock figures are being shown as real data.</div>
+ <div class="message" id="workspace-message" role="status" aria-live="polite"></div>
+</section>
 </main>
-</div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div class="modal-backdrop" id="modal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><h2 id="modal-title">Record a sale</h2><p>This is a preview form. Saving will not yet store a real transaction.</p><form id="sale-form"><div class="field"><label for="customer">Customer name</label><input id="customer" placeholder="e.g. John Smith" required></div><div class="field"><label for="amount">Sale amount (UGX)</label><input id="amount" type="number" min="1" placeholder="85000" required></div><div class="field"><label for="payment">Payment method</label><select id="payment"><option>Cash</option><option>Mobile Money</option><option>Credit</option></select></div><div class="modal-actions"><button type="button" class="btn" id="cancel">Cancel</button><button class="btn primary" type="submit">Save preview sale</button></div></form></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const toast=document.getElementById('toast');let toastTimer;
-function notify(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2800)}
-function openSale(){document.getElementById('modal').classList.add('open');document.getElementById('customer').focus()}
-function closeSale(){document.getElementById('modal').classList.remove('open')}
-document.getElementById('record-sale').addEventListener('click',openSale);
-document.getElementById('cancel').addEventListener('click',closeSale);
-document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeSale()});
-document.getElementById('sale-form').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('customer').value.trim();const amount=Number(document.getElementById('amount').value);if(!name||amount<=0)return;closeSale();e.target.reset();notify('Preview sale captured. Database connection is the next implementation stage.')});
-document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>b.dataset.action==='Record a sale'?openSale():notify(b.dataset.action+' screen is planned for the next build stage.')));
-function showPage(page){document.getElementById('crumb').textContent=page;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('sidebar').classList.remove('open');if(page==='Dashboard'){location.hash='';document.getElementById('content').innerHTML=dashboardMarkup;return}document.getElementById('content').innerHTML='<div class="heading"><div><div class="eyebrow">DUUKABOOK WORKSPACE</div><h1>'+page+'</h1><p class="sub">This section is part of the planned application build.</p></div></div><section class="panel page-placeholder"><div><div style="font-size:36px">🚧</div><h2>'+page+' is coming next</h2><p>We are building this module in stages. Your shop data will be private to your account.</p><button class="btn primary" onclick="showPage(\'Dashboard\')">Back to dashboard</button></div></section>';location.hash=page.toLowerCase()}
-const dashboardMarkup=document.getElementById('content').innerHTML;
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-document.querySelectorAll('[data-link]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showPage(a.dataset.link)}));
-document.getElementById('menu').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
+const SUPABASE_URL = "https://ujorodskmvytyzcahfeo.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_pNAWLQPsJB2WaIReN98mdg_OlZk6bF8";
+const authCard=document.getElementById("auth-card");
+const setupCard=document.getElementById("setup-card");
+const workspace=document.getElementById("workspace");
+const authMessage=document.getElementById("auth-message");
+const setupMessage=document.getElementById("setup-message");
+const loginButton=document.getElementById("login-button");
+const shopButton=document.getElementById("shop-button");
+let supabaseClient;
+
+function showMessage(el,text,type="info"){el.textContent=text;el.className="message show "+type}
+function hideMessage(el){el.textContent="";el.className="message"}
+function showScreen(screen){authCard.hidden=screen!=="auth";setupCard.hidden=screen!=="setup";workspace.hidden=screen!=="workspace"}
+function friendlyError(error){
+ const message=error?.message||"Something went wrong. Please try again.";
+ if(message.toLowerCase().includes("invalid login credentials"))return "The email or password is incorrect. Please check and try again.";
+ if(message.toLowerCase().includes("email not confirmed"))return "This account's email is not confirmed yet. Check the account confirmation in Supabase.";
+ return message;
+}
+async function loadOwnerWorkspace(user){
+ showScreen("auth");
+ const {data,error}=await supabaseClient.from("shop_memberships").select("shop_id, role").eq("user_id",user.id).eq("active",true);
+ if(error){showScreen("auth");showMessage(authMessage,"We signed you in, but could not load your shop access: "+friendlyError(error),"error");return}
+ if(!data||data.length===0){hideMessage(authMessage);showScreen("setup");return}
+ const shopIds=data.map(row=>row.shop_id);
+ const {data:shops,error:shopError}=await supabaseClient.from("shops").select("id,name,currency").in("id",shopIds);
+ if(shopError){showScreen("auth");showMessage(authMessage,"Your sign-in worked, but the shop details could not be loaded: "+friendlyError(shopError),"error");return}
+ if(!shops||shops.length===0){showScreen("auth");showMessage(authMessage,"Your account has a membership but no shop details were returned. Please contact support before creating another shop.","error");return}
+ const shop=shops[0];
+ document.getElementById("welcome-title").textContent=shop.name;
+ document.getElementById("welcome-subtitle").textContent="You are signed in as "+user.email+". Shop currency: "+shop.currency+".";
+ showScreen("workspace");
+}
+async function initialize(){
+ if(!window.supabase){showMessage(authMessage,"The secure sign-in library did not load. Check your internet connection and refresh the page.","error");return}
+ supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+ const {data:{session},error}=await supabaseClient.auth.getSession();
+ if(error){showMessage(authMessage,friendlyError(error),"error");return}
+ if(session?.user)await loadOwnerWorkspace(session.user);
+}
+document.getElementById("login-form").addEventListener("submit",async event=>{
+ event.preventDefault();hideMessage(authMessage);loginButton.disabled=true;loginButton.textContent="Signing in…";
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+ loginButton.disabled=false;loginButton.textContent="Sign in";
+ if(error){showMessage(authMessage,friendlyError(error),"error");return}
+ await loadOwnerWorkspace(data.user);
+});
+document.getElementById("shop-form").addEventListener("submit",async event=>{
+ event.preventDefault();hideMessage(setupMessage);shopButton.disabled=true;shopButton.textContent="Creating shop…";
+ const name=document.getElementById("shop-name").value.trim();
+ const {error}=await supabaseClient.rpc("create_shop",{_name:name});
+ shopButton.disabled=false;shopButton.textContent="Create my shop";
+ if(error){showMessage(setupMessage,"Your shop was not created: "+friendlyError(error),"error");return}
+ const {data:{user}}=await supabaseClient.auth.getUser();
+ if(user)await loadOwnerWorkspace(user);
+});
+document.getElementById("signout-button").addEventListener("click",async()=>{
+ const {error}=await supabaseClient.auth.signOut();
+ if(error){showMessage(document.getElementById("workspace-message"),friendlyError(error),"error");return}
+ document.getElementById("password").value="";
+ hideMessage(authMessage);showScreen("auth");
+});
+initialize();
 </script>
-</body></html>
+</body>
+</html>
