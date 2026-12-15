@@ -42,8 +42,11 @@
  <h1 id="welcome-title">Your shop</h1>
  <p id="welcome-subtitle">You are signed in. Your shop account is connected.</p>
  <div class="tiles">
+  <button class="tile tile-action" id="dashboard-open" type="button"><b>Dashboard</b><small>View today's shop performance</small></button>
   <button class="tile tile-action" id="sales-open" type="button"><b>Sales</b><small>Record a sale and view recent sales</small></button>
-  <button class="tile tile-action" id="inventory-open" type="button"><b>Inventory</b><small>Open products and stock management</small></button>
+  <button class="tile tile-action" id="inventory-open" type="button"><b>Inventory</b><small>Manage products and stock levels</small></button>
+  <button class="tile tile-action" id="expenses-open" type="button"><b>Expenses</b><small>Record and track shop spending</small></button>
+  <button class="tile tile-action" id="reports-open" type="button"><b>Reports</b><small>Review sales, expenses and net totals</small></button>
   <div class="tile"><b>Customers & debts</b><small>Customer balances and payments are coming next.</small></div>
  </div>
  <section class="module" id="sales-module" hidden>
@@ -74,7 +77,42 @@
   <div class="message" id="inventory-message" role="status" aria-live="polite"></div>
   <div class="module-head" style="margin-top:25px"><h3>Products in this shop</h3><button class="secondary" id="products-refresh" type="button">Refresh list</button></div>
   <div id="product-list" class="product-list"><p>Loading products…</p></div>
- </section>>
+ </section>
+ <section class="module" id="dashboard-module" hidden>
+  <div class="module-head"><div><div class="eyebrow">Shop overview</div><h2>Dashboard</h2><p>Live figures from this shop's records.</p></div><button class="secondary" id="dashboard-back" type="button">Back to workspace</button></div>
+  <div class="tiles">
+   <div class="tile"><b>Sales recorded</b><strong id="dash-sales">UGX 0</strong><small>All recorded sales</small></div>
+   <div class="tile"><b>Expenses recorded</b><strong id="dash-expenses">UGX 0</strong><small>All recorded expenses</small></div>
+   <div class="tile"><b>Net after expenses</b><strong id="dash-net">UGX 0</strong><small>Sales minus expenses (not full profit)</small></div>
+   <div class="tile"><b>Active products</b><strong id="dash-products">0</strong><small>Products in inventory</small></div>
+   <div class="tile"><b>Low stock items</b><strong id="dash-low-stock">0</strong><small>At or below alert level</small></div>
+  </div>
+  <div class="message" id="dashboard-message" role="status" aria-live="polite"></div>
+ </section>
+ <section class="module" id="expenses-module" hidden>
+  <div class="module-head"><div><div class="eyebrow">Money going out</div><h2>Expenses</h2><p>Record shop costs such as rent, transport, utilities and supplies.</p></div><button class="secondary" id="expenses-back" type="button">Back to workspace</button></div>
+  <form id="expense-form"><div class="form-grid">
+   <div class="field"><label for="expense-category">Category *</label><select id="expense-category" required><option value="">Choose category</option><option>Rent</option><option>Transport</option><option>Utilities</option><option>Wages</option><option>Supplies</option><option>Repairs</option><option>Other</option></select></div>
+   <div class="field"><label for="expense-amount">Amount (UGX) *</label><input id="expense-amount" type="number" min="1" step="0.01" required></div>
+   <div class="field"><label for="expense-date">Date *</label><input id="expense-date" type="date" required></div>
+   <div class="field"><label for="expense-description">Description *</label><input id="expense-description" maxlength="500" minlength="2" placeholder="e.g. Shop electricity bill" required></div>
+  </div><button class="btn" id="expense-save" type="submit">Save expense</button></form>
+  <div class="message" id="expenses-message" role="status" aria-live="polite"></div>
+  <div class="module-head" style="margin-top:25px"><h3>Recent expenses</h3><button class="secondary" id="expenses-refresh" type="button">Refresh list</button></div>
+  <div id="expense-list" class="product-list"><p>Loading expenses…</p></div>
+ </section>
+ <section class="module" id="reports-module" hidden>
+  <div class="module-head"><div><div class="eyebrow">Business summary</div><h2>Reports</h2><p>Totals for the selected period, based on saved records.</p></div><button class="secondary" id="reports-back" type="button">Back to workspace</button></div>
+  <div class="form-grid"><div class="field"><label for="report-from">From</label><input id="report-from" type="date"></div><div class="field"><label for="report-to">To</label><input id="report-to" type="date"></div></div>
+  <button class="secondary" id="reports-run" type="button">Generate report</button>
+  <div class="tiles">
+   <div class="tile"><b>Total sales</b><strong id="report-sales">UGX 0</strong></div>
+   <div class="tile"><b>Total expenses</b><strong id="report-expenses">UGX 0</strong></div>
+   <div class="tile"><b>Net after expenses</b><strong id="report-net">UGX 0</strong></div>
+   <div class="tile"><b>Number of sales</b><strong id="report-count">0</strong></div>
+  </div>
+  <div class="message" id="reports-message" role="status" aria-live="polite"></div>
+ </section>
  <div class="foot">This is the connected setup stage. No sample sales or stock figures are being shown as real data.</div>
  <div class="message" id="workspace-message" role="status" aria-live="polite"></div>
 </section>
@@ -179,13 +217,6 @@ async function loadSales(){
   row.append(details,amount);list.appendChild(row);
  });
 }
-document.getElementById("sales-open").addEventListener("click",async()=>{
- document.getElementById("sales-module").hidden=false;document.getElementById("sales-open").disabled=true;
- await loadSaleProducts();await loadSales();
-});
-document.getElementById("sales-back").addEventListener("click",()=>{
- document.getElementById("sales-module").hidden=true;document.getElementById("sales-open").disabled=false;
-});
 document.getElementById("sales-refresh").addEventListener("click",loadSales);
 document.getElementById("sale-product").addEventListener("change",updateSalePreview);
 document.getElementById("sale-quantity").addEventListener("input",updateSalePreview);
@@ -247,15 +278,6 @@ async function loadProducts(){
   row.append(details,stock,receive);list.appendChild(row);
  });
 }
-document.getElementById("inventory-open").addEventListener("click",async()=>{
- document.getElementById("inventory-module").hidden=false;
- document.getElementById("inventory-open").disabled=true;
- await loadProducts();
-});
-document.getElementById("inventory-back").addEventListener("click",()=>{
- document.getElementById("inventory-module").hidden=true;
- document.getElementById("inventory-open").disabled=false;
-});
 document.getElementById("products-refresh").addEventListener("click",loadProducts);
 document.getElementById("product-form").addEventListener("submit",async event=>{
  event.preventDefault();
@@ -286,6 +308,103 @@ document.getElementById("product-form").addEventListener("submit",async event=>{
  showMessage(document.getElementById("inventory-message"),"Product saved successfully.","info");
  await loadProducts();
 });
+
+const money = value => "UGX " + Number(value || 0).toLocaleString("en-UG",{maximumFractionDigits:2});
+const moduleIds=["dashboard-module","sales-module","inventory-module","expenses-module","reports-module"];
+function showModule(id){
+ moduleIds.forEach(moduleId=>document.getElementById(moduleId).hidden=moduleId!==id);
+ ["dashboard-open","sales-open","inventory-open","expenses-open","reports-open"].forEach(buttonId=>document.getElementById(buttonId).disabled=false);
+ if(id==="dashboard-module")document.getElementById("dashboard-open").disabled=true;
+ if(id==="sales-module")document.getElementById("sales-open").disabled=true;
+ if(id==="inventory-module")document.getElementById("inventory-open").disabled=true;
+ if(id==="expenses-module")document.getElementById("expenses-open").disabled=true;
+ if(id==="reports-module")document.getElementById("reports-open").disabled=true;
+}
+async function sumColumn(table,column,dateColumn){
+ const {data,error}=await supabaseClient.from(table).select(column+(dateColumn?","+dateColumn:"")).eq("shop_id",activeShopId);
+ if(error)throw error;
+ return (data||[]).reduce((sum,row)=>sum+Number(row[column]||0),0);
+}
+async function loadDashboard(){
+ const message=document.getElementById("dashboard-message");hideMessage(message);
+ try{
+  const [sales,expenses,products]=await Promise.all([
+   sumColumn("sales","total"),sumColumn("expenses","amount"),
+   supabaseClient.from("products").select("id,quantity,low_stock_level").eq("shop_id",activeShopId).eq("active",true)
+  ]);
+  if(products.error)throw products.error;
+  const rows=products.data||[];
+  document.getElementById("dash-sales").textContent=money(sales);
+  document.getElementById("dash-expenses").textContent=money(expenses);
+  document.getElementById("dash-net").textContent=money(sales-expenses);
+  document.getElementById("dash-products").textContent=rows.length;
+  document.getElementById("dash-low-stock").textContent=rows.filter(p=>Number(p.quantity)<=Number(p.low_stock_level)).length;
+ }catch(error){showMessage(message,"Could not load the full dashboard: "+friendlyError(error),"error")}
+}
+async function loadExpenses(){
+ const list=document.getElementById("expense-list");list.textContent="Loading expenses…";
+ const {data,error}=await supabaseClient.from("expenses").select("id,category,description,amount,expense_date,created_at").eq("shop_id",activeShopId).order("expense_date",{ascending:false}).limit(50);
+ if(error){list.textContent="Could not load expenses: "+friendlyError(error);return}
+ if(!data||!data.length){list.textContent="No expenses recorded yet.";return}
+ list.innerHTML="";
+ data.forEach(expense=>{
+  const row=document.createElement("div");row.className="product-row";
+  const details=document.createElement("div");const title=document.createElement("strong");title.textContent=expense.description;details.appendChild(title);
+  const meta=document.createElement("small");meta.textContent=expense.category+" · "+expense.expense_date;details.appendChild(meta);
+  const amount=document.createElement("strong");amount.textContent=money(expense.amount);row.append(details,amount);list.appendChild(row);
+ });
+}
+async function runReport(){
+ const message=document.getElementById("reports-message");hideMessage(message);
+ const from=document.getElementById("report-from").value,to=document.getElementById("report-to").value;
+ if(!from||!to||from>to){showMessage(message,"Choose a valid start date and end date.","error");return}
+ try{
+  const [salesResult,expensesResult]=await Promise.all([
+   supabaseClient.from("sales").select("total,sold_at").eq("shop_id",activeShopId).gte("sold_at",from+"T00:00:00").lte("sold_at",to+"T23:59:59.999"),
+   supabaseClient.from("expenses").select("amount,expense_date").eq("shop_id",activeShopId).gte("expense_date",from).lte("expense_date",to)
+  ]);
+  if(salesResult.error)throw salesResult.error;if(expensesResult.error)throw expensesResult.error;
+  const sales=salesResult.data||[],expenses=expensesResult.data||[];
+  const saleTotal=sales.reduce((sum,row)=>sum+Number(row.total||0),0);
+  const expenseTotal=expenses.reduce((sum,row)=>sum+Number(row.amount||0),0);
+  document.getElementById("report-sales").textContent=money(saleTotal);
+  document.getElementById("report-expenses").textContent=money(expenseTotal);
+  document.getElementById("report-net").textContent=money(saleTotal-expenseTotal);
+  document.getElementById("report-count").textContent=sales.length;
+ }catch(error){showMessage(message,"Could not generate report: "+friendlyError(error),"error")}
+}
+document.getElementById("dashboard-open").addEventListener("click",async()=>{showModule("dashboard-module");await loadDashboard()});
+document.getElementById("dashboard-back").addEventListener("click",()=>showModule(""));
+document.getElementById("sales-open").addEventListener("click",async()=>{showModule("sales-module");await loadSaleProducts();await loadSales()});
+document.getElementById("sales-back").addEventListener("click",()=>showModule(""));
+document.getElementById("inventory-open").addEventListener("click",async()=>{showModule("inventory-module");await loadProducts()});
+document.getElementById("inventory-back").addEventListener("click",()=>showModule(""));
+document.getElementById("expenses-open").addEventListener("click",async()=>{showModule("expenses-module");await loadExpenses()});
+document.getElementById("expenses-back").addEventListener("click",()=>showModule(""));
+document.getElementById("expenses-refresh").addEventListener("click",loadExpenses);
+document.getElementById("expense-form").addEventListener("submit",async event=>{
+ event.preventDefault();const button=document.getElementById("expense-save");button.disabled=true;button.textContent="Saving…";
+ const values={shop_id:activeShopId,category:document.getElementById("expense-category").value,description:document.getElementById("expense-description").value.trim(),amount:Number(document.getElementById("expense-amount").value),expense_date:document.getElementById("expense-date").value};
+ if(!values.shop_id||!values.category||values.description.length<2||!Number.isFinite(values.amount)||values.amount<=0||!values.expense_date){
+  showMessage(document.getElementById("expenses-message"),"Complete all fields and enter an amount greater than zero.","error");button.disabled=false;button.textContent="Save expense";return;
+ }
+ const {error}=await supabaseClient.from("expenses").insert(values);
+ button.disabled=false;button.textContent="Save expense";
+ if(error){showMessage(document.getElementById("expenses-message"),"Expense was not saved: "+friendlyError(error),"error");return}
+ showMessage(document.getElementById("expenses-message"),"Expense saved successfully.","info");
+ document.getElementById("expense-form").reset();document.getElementById("expense-date").value=new Date().toISOString().slice(0,10);
+ await loadExpenses();
+});
+document.getElementById("reports-open").addEventListener("click",async()=>{
+ showModule("reports-module");
+ const today=new Date(),first=new Date(today.getFullYear(),today.getMonth(),1);
+ document.getElementById("report-from").value=first.toISOString().slice(0,10);
+ document.getElementById("report-to").value=today.toISOString().slice(0,10);
+ await runReport();
+});
+document.getElementById("reports-back").addEventListener("click",()=>showModule(""));
+document.getElementById("reports-run").addEventListener("click",runReport);
+document.getElementById("expense-date").value=new Date().toISOString().slice(0,10);
 
 document.getElementById("signout-button").addEventListener("click",async()=>{
  const {error}=await supabaseClient.auth.signOut();
