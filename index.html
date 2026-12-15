@@ -217,13 +217,6 @@ async function loadSales(){
   row.append(details,amount);list.appendChild(row);
  });
 }
-document.getElementById("sales-open").addEventListener("click",async()=>{
- document.getElementById("sales-module").hidden=false;document.getElementById("sales-open").disabled=true;
- await loadSaleProducts();await loadSales();
-});
-document.getElementById("sales-back").addEventListener("click",()=>{
- document.getElementById("sales-module").hidden=true;document.getElementById("sales-open").disabled=false;
-});
 document.getElementById("sales-refresh").addEventListener("click",loadSales);
 document.getElementById("sale-product").addEventListener("change",updateSalePreview);
 document.getElementById("sale-quantity").addEventListener("input",updateSalePreview);
@@ -285,15 +278,6 @@ async function loadProducts(){
   row.append(details,stock,receive);list.appendChild(row);
  });
 }
-document.getElementById("inventory-open").addEventListener("click",async()=>{
- document.getElementById("inventory-module").hidden=false;
- document.getElementById("inventory-open").disabled=true;
- await loadProducts();
-});
-document.getElementById("inventory-back").addEventListener("click",()=>{
- document.getElementById("inventory-module").hidden=true;
- document.getElementById("inventory-open").disabled=false;
-});
 document.getElementById("products-refresh").addEventListener("click",loadProducts);
 document.getElementById("product-form").addEventListener("submit",async event=>{
  event.preventDefault();
