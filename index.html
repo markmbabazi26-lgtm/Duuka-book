@@ -42,10 +42,22 @@
  <h1 id="welcome-title">Your shop</h1>
  <p id="welcome-subtitle">You are signed in. Your shop account is connected.</p>
  <div class="tiles">
-  <div class="tile"><b>Sales</b><small>Sales recording is coming next.</small></div>
+  <button class="tile tile-action" id="sales-open" type="button"><b>Sales</b><small>Record a sale and view recent sales</small></button>
   <button class="tile tile-action" id="inventory-open" type="button"><b>Inventory</b><small>Open products and stock management</small></button>
   <div class="tile"><b>Customers & debts</b><small>Customer balances and payments are coming next.</small></div>
  </div>
+ <section class="module" id="sales-module" hidden>
+  <div class="module-head"><div><div class="eyebrow">Daily transactions</div><h2>Record a sale</h2><p>Choose a product and quantity. This first version records fully paid sales.</p></div><button class="secondary" id="sales-back" type="button">Back to workspace</button></div>
+  <form id="sale-form"><div class="form-grid">
+   <div class="field"><label for="sale-product">Product *</label><select id="sale-product" required><option value="">Choose a product</option></select></div>
+   <div class="field"><label for="sale-quantity">Quantity *</label><input id="sale-quantity" type="number" min="0.001" step="0.001" value="1" required></div>
+   <div class="field"><label for="sale-discount">Discount (UGX)</label><input id="sale-discount" type="number" min="0" step="0.01" value="0" required></div>
+   <div class="field"><label for="sale-payment-method">Payment method</label><select id="sale-payment-method"><option value="cash">Cash</option><option value="mobile_money">Mobile money</option><option value="bank">Bank</option><option value="other">Other</option></select></div>
+  </div><p id="sale-total-preview">Select a product to see the total.</p><button class="btn" id="sale-save" type="submit">Complete sale</button></form>
+  <div class="message" id="sales-message" role="status" aria-live="polite"></div>
+  <div class="module-head" style="margin-top:25px"><h3>Recent sales</h3><button class="secondary" id="sales-refresh" type="button">Refresh list</button></div>
+  <div id="sales-list" class="product-list"><p>Loading sales…</p></div>
+ </section>
  <section class="module" id="inventory-module" hidden>
   <div class="module-head"><div><div class="eyebrow">Stock control</div><h2>Inventory</h2><p>Add products and keep stock quantities up to date.</p></div><button class="secondary" id="inventory-back" type="button">Back to workspace</button></div>
   <h3>Add a product</h3>
@@ -132,6 +144,79 @@ document.getElementById("shop-form").addEventListener("submit",async event=>{
  if(user)await loadOwnerWorkspace(user);
 });
 
+let saleProducts=[];
+function updateSalePreview(){
+ const product=saleProducts.find(p=>p.id===document.getElementById("sale-product").value);
+ const quantity=Number(document.getElementById("sale-quantity").value);
+ const discount=Number(document.getElementById("sale-discount").value)||0;
+ const preview=document.getElementById("sale-total-preview");
+ if(!product||!Number.isFinite(quantity)||quantity<=0){preview.textContent="Select a product and enter a valid quantity.";return}
+ const subtotal=Number(product.selling_price)*quantity;
+ const total=subtotal-discount;
+ preview.textContent="Subtotal: UGX "+subtotal.toLocaleString("en-UG")+" · Total: UGX "+(total>=0?total:0).toLocaleString("en-UG")+" · Available stock: "+Number(product.quantity).toLocaleString("en-UG")+" "+product.unit;
+}
+async function loadSaleProducts(){
+ const select=document.getElementById("sale-product");
+ select.innerHTML='<option value="">Choose a product</option>';
+ const {data,error}=await supabaseClient.from("products").select("id,name,unit,quantity,selling_price").eq("shop_id",activeShopId).eq("active",true).order("name");
+ if(error){showMessage(document.getElementById("sales-message"),"Could not load products: "+friendlyError(error),"error");return}
+ saleProducts=data||[];
+ saleProducts.forEach(p=>{const option=document.createElement("option");option.value=p.id;option.textContent=p.name+" — UGX "+Number(p.selling_price).toLocaleString("en-UG")+" (stock: "+p.quantity+" "+p.unit+")";select.appendChild(option)});
+ updateSalePreview();
+}
+async function loadSales(){
+ const list=document.getElementById("sales-list");
+ list.textContent="Loading sales…";
+ const {data,error}=await supabaseClient.from("sales").select("id,receipt_number,total,amount_paid,payment_status,sold_at").eq("shop_id",activeShopId).order("sold_at",{ascending:false}).limit(20);
+ if(error){list.textContent="Could not load sales: "+friendlyError(error);return}
+ if(!data||data.length===0){list.textContent="No sales recorded yet.";return}
+ list.innerHTML="";
+ data.forEach(s=>{
+  const row=document.createElement("div");row.className="product-row";
+  const details=document.createElement("div");const receipt=document.createElement("strong");receipt.textContent=s.receipt_number;details.appendChild(receipt);
+  const meta=document.createElement("small");meta.textContent=new Date(s.sold_at).toLocaleString("en-UG")+" · "+s.payment_status;details.appendChild(meta);
+  const amount=document.createElement("div");amount.textContent="UGX "+Number(s.total).toLocaleString("en-UG")+" · Paid: UGX "+Number(s.amount_paid).toLocaleString("en-UG");
+  row.append(details,amount);list.appendChild(row);
+ });
+}
+document.getElementById("sales-open").addEventListener("click",async()=>{
+ document.getElementById("sales-module").hidden=false;document.getElementById("sales-open").disabled=true;
+ await loadSaleProducts();await loadSales();
+});
+document.getElementById("sales-back").addEventListener("click",()=>{
+ document.getElementById("sales-module").hidden=true;document.getElementById("sales-open").disabled=false;
+});
+document.getElementById("sales-refresh").addEventListener("click",loadSales);
+document.getElementById("sale-product").addEventListener("change",updateSalePreview);
+document.getElementById("sale-quantity").addEventListener("input",updateSalePreview);
+document.getElementById("sale-discount").addEventListener("input",updateSalePreview);
+document.getElementById("sale-form").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const button=document.getElementById("sale-save");button.disabled=true;button.textContent="Recording sale…";
+ const product=saleProducts.find(p=>p.id===document.getElementById("sale-product").value);
+ const quantity=Number(document.getElementById("sale-quantity").value);
+ const discount=Number(document.getElementById("sale-discount").value);
+ if(!product||!Number.isFinite(quantity)||quantity<=0||!Number.isFinite(discount)||discount<0){
+  showMessage(document.getElementById("sales-message"),"Choose a product and enter valid quantity and discount values.","error");
+  button.disabled=false;button.textContent="Complete sale";return;
+ }
+ const total=Number(product.selling_price)*quantity-discount;
+ if(quantity>Number(product.quantity)||total<0){
+  showMessage(document.getElementById("sales-message"),quantity>Number(product.quantity)?"There is not enough stock for this sale.":"Discount cannot be greater than the sale subtotal.","error");
+  button.disabled=false;button.textContent="Complete sale";return;
+ }
+ const receipt="DB-"+Date.now();
+ const {error}=await supabaseClient.rpc("record_sale",{
+  _shop_id:activeShopId,_receipt_number:receipt,_items:[{product_id:product.id,quantity}],
+  _customer_id:null,_discount:discount,_amount_paid:total,
+  _payment_method:document.getElementById("sale-payment-method").value,_note:"Sale "+receipt
+ });
+ button.disabled=false;button.textContent="Complete sale";
+ if(error){showMessage(document.getElementById("sales-message"),"Sale was not recorded: "+friendlyError(error),"error");return}
+ showMessage(document.getElementById("sales-message"),"Sale recorded successfully. Receipt: "+receipt+". Stock has been updated.","info");
+ document.getElementById("sale-form").reset();document.getElementById("sale-quantity").value="1";document.getElementById("sale-discount").value="0";
+ await loadSaleProducts();await loadSales();await loadProducts();
+});
 async function loadProducts(){
  const list=document.getElementById("product-list");
  if(!activeShopId){list.textContent="No active shop selected.";return}
