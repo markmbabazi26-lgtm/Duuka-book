@@ -343,7 +343,7 @@ async function loadDashboard(){
 }
 async function loadExpenses(){
  const list=document.getElementById("expense-list");list.textContent="Loading expenses…";
- const {data,error}=await supabaseClient.from("expenses").select("id,category,description,amount,expense_date,created_at").eq("shop_id",activeShopId).order("expense_date",{ascending:false}).limit(50);
+ const {data,error}=await supabaseClient.from("expenses").select("id,category,description,amount,expense_date").eq("shop_id",activeShopId).order("expense_date",{ascending:false}).limit(50);
  if(error){list.textContent="Could not load expenses: "+friendlyError(error);return}
  if(!data||!data.length){list.textContent="No expenses recorded yet.";return}
  list.innerHTML="";
