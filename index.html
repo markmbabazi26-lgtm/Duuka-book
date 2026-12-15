@@ -384,7 +384,8 @@ document.getElementById("expenses-back").addEventListener("click",()=>showModule
 document.getElementById("expenses-refresh").addEventListener("click",loadExpenses);
 document.getElementById("expense-form").addEventListener("submit",async event=>{
  event.preventDefault();const button=document.getElementById("expense-save");button.disabled=true;button.textContent="Saving…";
- const values={shop_id:activeShopId,category:document.getElementById("expense-category").value,description:document.getElementById("expense-description").value.trim(),amount:Number(document.getElementById("expense-amount").value),expense_date:document.getElementById("expense-date").value};
+ const {data:{user:expenseUser},error:userError}=await supabaseClient.auth.getUser();
+ const values={shop_id:activeShopId,created_by:expenseUser?.id,category:document.getElementById("expense-category").value,description:document.getElementById("expense-description").value.trim(),amount:Number(document.getElementById("expense-amount").value),expense_date:document.getElementById("expense-date").value};
  if(!values.shop_id||!values.category||values.description.length<2||!Number.isFinite(values.amount)||values.amount<=0||!values.expense_date){
   showMessage(document.getElementById("expenses-message"),"Complete all fields and enter an amount greater than zero.","error");button.disabled=false;button.textContent="Save expense";return;
  }
