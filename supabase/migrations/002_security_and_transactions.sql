@@ -32,7 +32,7 @@ language sql
 stable
 security definer
 set search_path = pg_catalog, public
-as $
+as $$
   select exists (
     select 1
     from public.shop_memberships m
@@ -40,7 +40,7 @@ as $
       and m.user_id = auth.uid()
       and m.active = true
   );
-$;
+$$;
 
 create or replace function public.has_shop_permission(_shop_id uuid, _permission text)
 returns boolean
@@ -48,7 +48,7 @@ language sql
 stable
 security definer
 set search_path = pg_catalog, public
-as $
+as $$
   select exists (
     select 1
     from public.shop_memberships m
@@ -57,14 +57,14 @@ as $
       and m.active = true
       and (m.role = 'owner' or coalesce((m.permissions ->> _permission)::boolean, false))
   );
-$;
+$$;
 
 create or replace function public.create_shop(_name text)
 returns uuid
 language plpgsql
 security definer
 set search_path = pg_catalog, public
-as $
+as $$
 declare
   new_shop_id uuid;
 begin
@@ -85,7 +85,7 @@ begin
 
   return new_shop_id;
 end;
-$;
+$$;
 
 revoke all on function public.has_shop_access(uuid) from public, anon;
 revoke all on function public.has_shop_permission(uuid, text) from public, anon;
